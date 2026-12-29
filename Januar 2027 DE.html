@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos zu „Täglich in den Schriften forschen“ – Januar 2027</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .calendar-card {
+      max-width: 900px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 30, 0.25);
+      padding: 28px 24px 32px 24px;
+      border: 1px solid #e9edf4;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: #1e2b3c;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+    .subhead {
+      text-align: center;
+      font-size: 1rem;
+      color: #5a6e85;
+      margin-bottom: 24px;
+      font-weight: 400;
+      border-bottom: 1px solid #dee5ed;
+      padding-bottom: 16px;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+    .weekday {
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #4a5e74;
+      padding: 8px 0 12px 0;
+      border-bottom: 2px solid #d9e1ec;
+    }
+    .day {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 16px;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #1a2b3c;
+      transition: all 0.15s ease;
+      border: 1px solid #e3eaf2;
+      text-decoration: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+    .day:hover {
+      background: #e8f0fe;
+      border-color: #7c9bc0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 14px -6px rgba(28, 80, 140, 0.25);
+      color: #0a2c4e;
+      font-weight: 600;
+    }
+    .day:active {
+      transform: scale(0.98);
+      background: #d4e2f5;
+    }
+    .day:focus-visible {
+      outline: 3px solid #7c9bc0;
+      outline-offset: 2px;
+    }
+    .day.empty {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      pointer-events: none;
+      color: #b0c0d0;
+    }
+    .day.empty:hover {
+      background: transparent;
+      transform: none;
+      box-shadow: none;
+    }
+    /* Tooltip: Der Text stammt aus dem data-tip-Attribut des jeweiligen Tages */
+    .day::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      width: max-content;
+      max-width: 240px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #1e2b3c;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 30;
+      box-shadow: 0 12px 24px -10px rgba(15, 35, 60, 0.45);
+    }
+    .day::before {
+      content: "";
+      position: absolute;
+      bottom: calc(100% + 3px);
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #1e2b3c;
+      border-radius: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 30;
+    }
+    .day:hover::after,
+    .day:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .day:hover::before,
+    .day:focus-visible::before {
+      opacity: 1;
+    }
+    /* Montagsspalte: Blase an der linken Kante des Tages ausrichten */
+    .day.tip-start::after {
+      left: 0;
+      transform: translateY(6px);
+      text-align: left;
+    }
+    .day.tip-start:hover::after,
+    .day.tip-start:focus-visible::after {
+      transform: translateY(0);
+    }
+    .day.tip-start::before {
+      left: 14px;
+      transform: rotate(45deg);
+    }
+    /* Sonntagsspalte: Blase an der rechten Kante des Tages ausrichten */
+    .day.tip-end::after {
+      left: auto;
+      right: 0;
+      transform: translateY(6px);
+      text-align: right;
+    }
+    .day.tip-end:hover::after,
+    .day.tip-end:focus-visible::after {
+      transform: translateY(0);
+    }
+    .day.tip-end::before {
+      left: auto;
+      right: 14px;
+      transform: rotate(45deg);
+    }
+    /* Anpassungen für kleine Bildschirme */
+    @media (max-width: 550px) {
+      .calendar-card { padding: 18px 12px 22px 12px; }
+      h1 { font-size: 1.3rem; }
+      .subhead { font-size: 0.85rem; margin-bottom: 18px; }
+      .calendar-grid { gap: 4px; }
+      .weekday { font-size: 0.7rem; padding: 6px 0 8px; }
+      .day { font-size: 1rem; border-radius: 12px; }
+      .day::after { max-width: 150px; font-size: 0.75rem; padding: 8px 10px; bottom: calc(100% + 7px); }
+      .day::before { width: 10px; height: 10px; bottom: calc(100% + 2px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="calendar-card">
+    <h1>Videos zu<br>„Täglich in den Schriften forschen“</h1>
+    <div class="subhead">Januar 2027 · über einen Tag fahren, um seinen Text zu sehen · klicken, um das Video zu öffnen</div>
+
+    <!-- Kalendergitter: Montag zuerst -->
+    <div class="calendar-grid">
+      <!-- Wochentagsköpfe (Montag → Sonntag) -->
+      <div class="weekday">Mo</div>
+      <div class="weekday">Di</div>
+      <div class="weekday">Mi</div>
+      <div class="weekday">Do</div>
+      <div class="weekday">Fr</div>
+      <div class="weekday">Sa</div>
+      <div class="weekday">So</div>
+
+      <!-- 
+        Januar 2027:
+        Der 1. Januar ist ein Freitag.
+        Kalender mit Wochenbeginn am Montag:
+        Erste Zeile (Mo 28. Dez – So 3. Jan) → Montag bis Donnerstag (28.–31. Dez) leer, dann 1. Jan (Fr) bis 3. Jan (So).
+        Der 31. Januar ist ein Sonntag: Der Monat endet genau am Ende der fünften Zeile
+        (keine leeren Zellen am Schluss).
+      -->
+
+      <!-- Zeile 1: Mo 28. Dez – So 3. Jan (Mo–Do leer, Tage 1–3 aktiv) -->
+      <div class="day empty"></div>   <!-- Mo 28. Dez -->
+      <div class="day empty"></div>   <!-- Di 29. Dez -->
+      <div class="day empty"></div>   <!-- Mi 30. Dez -->
+      <div class="day empty"></div>   <!-- Do 31. Dez -->
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-co-r21_121_VIDEO" class="day" data-tip="Jehova überzeugt uns durch Liebe, nicht durch Zwang." aria-label="1. Januar: Jehova überzeugt uns durch Liebe, nicht durch Zwang." target="_blank" rel="noopener noreferrer">1</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod25_4_VIDEO" class="day" data-tip="Zögere nicht, Fortschritte zu machen." aria-label="2. Januar: Zögere nicht, Fortschritte zu machen." target="_blank" rel="noopener noreferrer">2</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-123_5_VIDEO" class="day tip-end" data-tip="Jakob versammelte seine Söhne, um ihnen eine letzte Prophezeiung mitzuteilen." aria-label="3. Januar: Jakob versammelte seine Söhne, um ihnen eine letzte Prophezeiung mitzuteilen." target="_blank" rel="noopener noreferrer">3</a>
+
+      <!-- Zeile 2: Mo 4 – So 10 -->
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-087_12_VIDEO" class="day tip-start" data-tip="Wir haben viel mit den Engeln gemeinsam." aria-label="4. Januar: Wir haben viel mit den Engeln gemeinsam." target="_blank" rel="noopener noreferrer">4</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-co-r20_133_VIDEO" class="day" data-tip="Wer gute Ratschläge ignoriert, bekommt Ärger." aria-label="5. Januar: Wer gute Ratschläge ignoriert, bekommt Ärger." target="_blank" rel="noopener noreferrer">5</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-096_12_VIDEO" class="day" data-tip="Paul blieb positiv, indem er sich auf Freunde und Gott konzentrierte." aria-label="6. Januar: Paul blieb positiv, indem er sich auf Freunde und Gott konzentrierte." target="_blank" rel="noopener noreferrer">6</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-co-r21_120_VIDEO" class="day" data-tip="Suche keine Ausreden für schlechte Entscheidungen." aria-label="7. Januar: Suche keine Ausreden für schlechte Entscheidungen." target="_blank" rel="noopener noreferrer">7</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod26_55_VIDEO" class="day" data-tip="Vorkehrungen für den Fall, dass jemand geistig krank ist." aria-label="8. Januar: Vorkehrungen für den Fall, dass jemand geistig krank ist." target="_blank" rel="noopener noreferrer">8</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb_201905_9_VIDEO" class="day" data-tip="Still dein geistiges Bedürfnis, um glücklich zu sein." aria-label="9. Januar: Still dein geistiges Bedürfnis, um glücklich zu sein." target="_blank" rel="noopener noreferrer">9</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-092_14_VIDEO" class="day tip-end" data-tip="Jesus ist am glücklichsten, weil er wie sein Vater ist und ihm gehorcht." aria-label="10. Januar: Jesus ist am glücklichsten, weil er wie sein Vater ist und ihm gehorcht." target="_blank" rel="noopener noreferrer">10</a>
+
+      <!-- Zeile 3: Mo 11 – So 17 -->
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-120_3_VIDEO" class="day tip-start" data-tip="Jehovas Geduld gibt mehr Menschen Zeit, ihn kennenzulernen." aria-label="11. Januar: Jehovas Geduld gibt mehr Menschen Zeit, ihn kennenzulernen." target="_blank" rel="noopener noreferrer">11</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod25_11_VIDEO" class="day" data-tip="Hiob lehrt uns über Gott und darüber, warum wir leiden." aria-label="12. Januar: Hiob lehrt uns über Gott und darüber, warum wir leiden." target="_blank" rel="noopener noreferrer">12</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb_202011_3_VIDEO" class="day" data-tip="Jehova gebraucht die, die die Leitung übernehmen, um uns zu leiten." aria-label="13. Januar: Jehova gebraucht die, die die Leitung übernehmen, um uns zu leiten." target="_blank" rel="noopener noreferrer">13</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-095_10_VIDEO" class="day" data-tip="Behandle Menschen mit Freundlichkeit und Respekt, wie es Jesus tat." aria-label="14. Januar: Behandle Menschen mit Freundlichkeit und Respekt, wie es Jesus tat." target="_blank" rel="noopener noreferrer">14</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-089_2_VIDEO" class="day" data-tip="Nahe bei unseren Brüdern und Schwestern zu bleiben, schützt und eint uns." aria-label="15. Januar: Nahe bei unseren Brüdern und Schwestern zu bleiben, schützt und eint uns." target="_blank" rel="noopener noreferrer">15</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod24_33_VIDEO" class="day" data-tip="Jehova kennt dich und kann dir helfen." aria-label="16. Januar: Jehova kennt dich und kann dir helfen." target="_blank" rel="noopener noreferrer">16</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod24_31_VIDEO" class="day tip-end" data-tip="Konzentriere dich auf das Predigen, nicht auf das Datum." aria-label="17. Januar: Konzentriere dich auf das Predigen, nicht auf das Datum." target="_blank" rel="noopener noreferrer">17</a>
+
+      <!-- Zeile 4: Mo 18 – So 24 -->
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod26_23_VIDEO" class="day tip-start" data-tip="Jehovas Erinnerungen geben uns Kraft und Weisheit." aria-label="18. Januar: Jehovas Erinnerungen geben uns Kraft und Weisheit." target="_blank" rel="noopener noreferrer">18</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbmw_201411_2_VIDEO" class="day" data-tip="Nimm Jehovas Vergebung an, um der Falle Satans zu entgehen." aria-label="19. Januar: Nimm Jehovas Vergebung an, um der Falle Satans zu entgehen." target="_blank" rel="noopener noreferrer">19</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbmw_201511_2_VIDEO" class="day" data-tip="Jesus dient Jehova aus Liebe und weil es richtig ist." aria-label="20. Januar: Jesus dient Jehova aus Liebe und weil es richtig ist." target="_blank" rel="noopener noreferrer">20</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod26_37_VIDEO" class="day" data-tip="Wir hassen Ungerechtigkeit, weil Jehova sie hasst." aria-label="21. Januar: Wir hassen Ungerechtigkeit, weil Jehova sie hasst." target="_blank" rel="noopener noreferrer">21</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbmw_201605_1_VIDEO" class="day" data-tip="Denke über Jehovas Eigenschaften nach, um offener zu beten." aria-label="22. Januar: Denke über Jehovas Eigenschaften nach, um offener zu beten." target="_blank" rel="noopener noreferrer">22</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod26_18_VIDEO" class="day" data-tip="Sei geduldig und liebevoll, wenn deine Familie gegen dich ist." aria-label="23. Januar: Sei geduldig und liebevoll, wenn deine Familie gegen dich ist." target="_blank" rel="noopener noreferrer">23</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod25_18_VIDEO" class="day tip-end" data-tip="Konzentriere dich auf Gottes Wort, um Bibelstudierenden zu helfen, Jehova zu lieben." aria-label="24. Januar: Konzentriere dich auf Gottes Wort, um Bibelstudierenden zu helfen, Jehova zu lieben." target="_blank" rel="noopener noreferrer">24</a>
+
+      <!-- Zeile 5: Mo 25 – So 31 (der Monat endet an einem Sonntag) -->
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod25_29_VIDEO" class="day tip-start" data-tip="Jesus versteht schwierige Veränderungen, weil er sie selbst durchgemacht hat." aria-label="25. Januar: Jesus versteht schwierige Veränderungen, weil er sie selbst durchgemacht hat." target="_blank" rel="noopener noreferrer">25</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod24_32_VIDEO" class="day" data-tip="Frag Jehova, was deine Sorgen verursacht." aria-label="26. Januar: Frag Jehova, was deine Sorgen verursacht." target="_blank" rel="noopener noreferrer">26</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-mwbv_202503_1_VIDEO" class="day" data-tip="Jehova gibt Weisheit und hilft dir, sie anzuwenden." aria-label="27. Januar: Jehova gibt Weisheit und hilft dir, sie anzuwenden." target="_blank" rel="noopener noreferrer">27</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod26_10_VIDEO" class="day" data-tip="Folge Jesus täglich, um zu Jehova zu gelangen." aria-label="28. Januar: Folge Jesus täglich, um zu Jehova zu gelangen." target="_blank" rel="noopener noreferrer">28</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-110_3_VIDEO" class="day" data-tip="Jehova hilft uns durch schwere Zeiten hindurch." aria-label="29. Januar: Jehova hilft uns durch schwere Zeiten hindurch." target="_blank" rel="noopener noreferrer">29</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwbvod25_20_VIDEO" class="day" data-tip="Jesus ist vernünftig und geduldig wie Jehova." aria-label="30. Januar: Jesus ist vernünftig und geduldig wie Jehova." target="_blank" rel="noopener noreferrer">30</a>
+      <a href="https://www.jw.org/finder?srcid=share&amp;wtlocale=X&amp;lank=pub-jwb-107_12_VIDEO" class="day tip-end" data-tip="Diene weiterhin anderen, auch wenn du enttäuscht bist." aria-label="31. Januar: Diene weiterhin anderen, auch wenn du enttäuscht bist." target="_blank" rel="noopener noreferrer">31</a>
+    </div>
+  </div>
+</body>
+</html>
